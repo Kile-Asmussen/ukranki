@@ -1,0 +1,12 @@
+[package]
+name = "ukranki"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+
+[dependencies]
+clap = "4.6.5"
+genanki-rs = "0.4.0"
+reqwest = { version = "0.13.4", features = ["blocking", "rustls"] }
+scraper = "0.27.0"
+

@@ -1,0 +1,16 @@
+# Cargo commands -- use add/remove instead of editing dependencies of Cargo.toml
+cargo (add|remove|check|test|build).*
+
+# Download html from wikitionary
+wget "https://en\.wikitionary\.org/wiki/[^"]+" './slop/[a-zA-Z_\-/]+'
+
+# Download html from Kyiv dictionary
+wget "https://www.kyivdictionary.com/uk/[^"]+" './slop/[a-zA-Z_\-/]+'
+
+# Clean up slop directory
+rm './slop/[a-zA-Z_\-/]+'
+
+!.*&&.*
+!.*[^2][^>]&[^1].*
+!.*;.*
+!.*\|.*
