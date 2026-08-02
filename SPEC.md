@@ -14,7 +14,7 @@ Scrape word informaiton from Wikitionary:
 
 NOTE: wikitionary does not support accents.
 
-Optionally generating sound files using Google Translate TTS API, details to be determined.
+Optionally including sound files from Wikitionary and/or generating sound files using Google Translate TTS API, details to be determined.
 
 
 # CLI
@@ -31,14 +31,18 @@ arguments:
     OUTPUT : anki file to generate
 
 options:
-    --audio  : include audio from Wikitionary
-    --tts    : generate audio with google translate TTS
     --danish : use danish grammar terms
 ```
 
 Errors:
 - LIST file doesn't exist
 - OUTPUT file already exists or isn't writable
+
+Future feature options:
+```
+    --audio  : include audio from Wikitionary
+    --tts    : generate audio with google translate TTS
+```
 
 # Caching
 
@@ -82,8 +86,6 @@ The Anki cards should have the following fields:
 Note that this word should not be taken directly from the word list
 
 - `IPA` : IPA pronounciation guide (scraped from wikitionary, if available)
-- `WikiAudio` : Wikitionary audio file (if found and `--audio` is given)
-- `GenAudio` : Audio file from soundoftext (if downloaded via `--sot`)
 - `Danish` : (leave blank for manual fill-in)
 - `Notes` : (leave blank for manual fill-in)
 
@@ -102,17 +104,20 @@ The Anki cards should have tags according to their part of speech:
 - `adjective`
 - ...
 
-Additionally, various other tags from Wikitionary may be added.
-
 These tags should be translated to Danish if the `--danish` flag is given.
 
 As well as a tag for whether they have Kyiv Dictionary/Wikitionary data:
 
 - `kyiv`, `wiki`
 
+Fields that will be supported when audio support is implemented:
+
+- `WikiAudio` : Wikitionary audio file (if found and `--audio` is given)
+- `GenAudio` : Audio file from google translate TTS.
+
 # Anki card format
 
-For starters, an Anki card type should be made that supports the format
+For starters, an Anki card type should be made that supports the format:
 
 Front:
 ```
@@ -126,6 +131,8 @@ Back:
 <hr>
 {{KyivDefinition}}
 ```
+
+More card types can be added as needed, manually within the program.
 
 # Notes
 

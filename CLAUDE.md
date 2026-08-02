@@ -18,8 +18,14 @@ Rustanalyzer LSP plugin is available.
 
 # Workflow
 
-Keep track of progress in detailed fashion with markdown files in the NOTES/ directory, including a central TODO.md, and sub-files for complex steps. Begin by listing out key features/libraries that need implementing.
+Detailed description of the project's details are in the SPEC.md file.
 
-Detailed description of the project's details are in the SPEC.md file. Note any interpretations/design decisions made during implementation by copying over the file to NOTES/SPEC.md and adding points there for each heading.
+Note any interpretations made during implementation by copying over the file to NOTES/SPEC.md and adding points there for each heading.
 
-For each feature and library of the program, prefer to choose simpler solutions. If a major design decision needs to be made, stop and consult the user, propose the different solutions with brief list of pros/cons. Once a design decision is made by the user, document it the same as other design decisions.
+Begin by listing out key features/libraries that need implementing and in which order in a TODO.md file in the NOTES/ directory. Once an overall design plan has been created, ask the user for feedback and go/no-go on the plan.
+
+Keep track of progress in detailed fashion using central TODO.md, and sub-files for complex steps.
+
+For each feature and library of the program, prefer to choose simpler solutions. Document design decisions made about each feature.
+
+If a major design decision needs to be made, stop and consult the user, propose the different solutions with brief list of pros/cons. When a design decision is made by the user, document it the same as other design decisions.
