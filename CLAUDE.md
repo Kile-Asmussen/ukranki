@@ -2,13 +2,17 @@
 
 This project is a CLI utility for mass-scraping language sites (Kyiv Dictionary, Wikitionary) for information about Ukrainian words.
 
-The output is Anki flash card deck files.
+The output is Anki flash card deck files for learning Ukrainian, aimed for speakers proficient in English.
 
 # Code style
 
 The project is in Rust. Prefer to use `cargo add` to add packages to get the latest versions. Use community-standard packages rather than custom solutions. For any error handling within the project, use the Rootcause crate.
 
 Don't define custom error types, just use .context("explanation"), because the errors should be printed to terminal anyway.
+
+Try to avoid creating very large rust files, and instead refactor into appropriate separate concerns when convenient. Keep unit tests in separate files from the code being tested to avoid clutter.
+
+Try to avoid using very long chains of method invocations. Consider whether complex iteration expressions can be written simpler as loops.
 
 # Harness details
 
