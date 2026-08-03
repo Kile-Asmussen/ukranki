@@ -16,6 +16,8 @@ NOTE: wikitionary does not support accents.
 
 Optionally including sound files from Wikitionary and/or generating sound files using Google Translate TTS API, details to be determined.
 
+AUDIO SCAFFOLDING: `--audio`/`--tts` flags, and the `WikiAudio`/`GenAudio` fields, should be scaffolded (present in the CLI/Anki note structure) but implemented as explicit "not yet implemented" stubs for now.
+
 
 # CLI
 
@@ -52,9 +54,9 @@ Cache result of all GET requests in a hidden directory in the current directory:
 
 IMPORTANT: Make sure not to process the same word twice.
 
-IMPORTANT: Make sure not to use throttling of the requests.
+IMPORTANT: There should be artificial throttling of requests, applied per distinct domain: a minimum of 5 seconds between requests to the same domain.
 
-Use async operations to query all separate sites simultaneously.
+Use async operations to query all separate sites simultaneously (i.e. Kyiv Dictionary and Wikitionary requests run concurrently with each other; throttling is enforced independently per domain).
 
 For each word in the wordlist:
 
@@ -74,6 +76,8 @@ NOTE: Wikitionary may have multiple audio files for pronounciation, if so log th
 LOGGING: Log both to stdout and to a log file in .ukranki - logging of errors should be done by directly logging the Rootcause error. With proper composition (as biefly noted in CLAUDE.md) these error messages will be very clear.
 
 ACCENTS: Accent characters are most often given in the form of combining characters. If a ukrainian word is given with directly accented letters, log and skip.
+
+TIMING: At startup, once the word list size is known, log an estimated time to completion, based on a reasonable estimate of roundtrip time per web request combined with the per-domain throttling interval. At the end of the run, log the actual wall-clock time to completion alongside the number of words successfully processed.
 
 Finally log the number of words successfully processed.
 
@@ -139,6 +143,12 @@ More card types can be added as needed, manually within the program.
 Wikitionary provides HTML pages with prose text. The Ukrainian section of a page is denoted only by a heading. The definitions of words are given only as subheadings followed by prose text. There is some semantic data derivable in the form of parts of definitions being enclosed in `<span>` and links to Wikitionary having the form listed above.
 
 The Kyiv Dictionary provides more structured/concise text, and provides a separate page for conjugation/declination tables. However, those pages are in Ukrainian, and needs translating of certain keywords to be legible to an english speaker. If `--danish` is given on the command line, these words should be substituted for their danish equivalents.
+
+GLOSSARIES: Two separate grammar-term glossaries are needed:
+- Wikitionary grammar-term abbreviations (English/Latin, e.g. `inan`, `fem-form`) need expansion to full English words, and to Danish equivalents when `--danish` is given.
+- Kyiv Dictionary grammar-term abbreviations are in Ukrainian and need a separate glossary, translating to full English words, and to Danish equivalents when `--danish` is given.
+
+The Kyiv Dictionary glossary requires investigation of live pages first, to determine which abbreviations actually appear and whether the site already supplies any expanded forms. Danish translations for both glossaries will be supplied by the user; abbreviation identification/expansion to English is this project's responsibility.
 
 # HTML processing: Wikitionary
 

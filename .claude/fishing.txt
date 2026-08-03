@@ -3,9 +3,9 @@
 This project uses the 'fishing' hooks suite to enforce safety policies on your actions.
 
 PreToolUse hooks enforce allowlists:
-- Bash tool: .claude/fishing.bash.txt
-- Read tool: .claude/fishing.paths.txt
-- WebFetch tool: .claude/fishing.webfetch.txt
+- Bash tool: .claude/fishing.bash.txt (regex)
+- Read tool: .claude/fishing.paths.txt (glob)
+- WebFetch tool: .claude/fishing.webfetch.txt (wildcard)
 - Write/Edit: uses the patterns from permissions.allow in .claude/settings.json
 
 All Writes/Edits to .claude/ is blocked: if an update to one of the allow lists is needed, ask the user.

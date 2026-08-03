@@ -4,6 +4,12 @@ This project is a CLI utility for mass-scraping language sites (Kyiv Dictionary,
 
 The output is Anki flash card deck files for learning Ukrainian, aimed for speakers proficient in English.
 
+# Harness details
+
+Check .claude/fishing.txt for details on the safety hooks, if at any point you need more privileges, stop and ask for them. Use the grep-glob MCP instead of ls/grep. Note: Memories are NOT available. Local files are used to keep track of progress.
+
+As the first thing, verify that everything is in working order. Ask the user for help if it isn't.
+
 # Code style
 
 The project is in Rust. Prefer to use `cargo add` to add packages to get the latest versions. Use community-standard packages rather than custom solutions. For any error handling within the project, use the Rootcause crate.
@@ -14,9 +20,6 @@ Try to avoid creating very large rust files, and instead refactor into appropria
 
 Try to avoid using very long chains of method invocations. Consider whether complex iteration expressions can be written simpler as loops.
 
-# Harness details
-
-Check .claude/fishing.txt for details on the safety hooks, if at any point you need more privileges, stop and ask for them. Use the grep-glob MCP instead of ls/grep. Note: Memories are NOT available.
 
 Rustanalyzer LSP plugin is available.
 
