@@ -7,9 +7,12 @@ rust-version = "1.97"
 [dependencies]
 clap = { version = "4.6.5", features = ["derive"] }
 genanki-rs = "0.4.0"
+html5ever = "0.39.0"
+regex = "1.13.1"
 reqwest = { version = "0.13.4", features = ["rustls", "json"] }
 rootcause = "0.13.0"
 scraper = "0.27.0"
-tokio = { version = "1.53.1", features = ["rt-multi-thread", "macros", "time", "sync", "fs", "io-util"] }
+tokio = { version = "1.53.1", features = ["rt-multi-thread", "macros", "time", "sync", "fs", "io-util", "io-std"] }
 unicode-normalization = "0.1.25"
+unicode_categories = "0.1.1"
 

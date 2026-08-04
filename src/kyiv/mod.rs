@@ -1,5 +1,4 @@
-mod glossary;
+pub(crate) mod cleanup;
+mod conjugation;
+pub(crate) mod glossary;
 mod lookup;
-
-pub use glossary::translate_term;
-pub use lookup::{LookupResult, lookup};

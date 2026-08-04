@@ -1,7 +1,9 @@
 use std::time::Duration;
 
+use reqwest::{Error, StatusCode};
 use rootcause::Result;
 use rootcause::prelude::ResultExt;
+use rootcause::report_collection::ReportCollection;
 
 use crate::cache;
 use crate::throttle::Throttle;
@@ -9,7 +11,12 @@ use crate::throttle::Throttle;
 /// Fetches `url`, using the on-disk cache if present. On a cache miss, waits
 /// on the per-domain throttle for `domain`, performs a plain GET with no
 /// retry, and caches the response body on success.
-pub async fn fetch_cached(client: &reqwest::Client, throttle: &Throttle, domain: &str, url: &str) -> Result<String> {
+pub async fn fetch_cached(
+    client: &reqwest::Client,
+    throttle: &Throttle,
+    domain: &str,
+    url: &str,
+) -> Result<String> {
     if let Some(cached) = cache::read_cached(url).await? {
         return Ok(cached);
     }
@@ -30,79 +37,69 @@ pub async fn fetch_cached_with_retry(
     throttle: &Throttle,
     domain: &str,
     url: &str,
-) -> Result<String> {
+    max_attempts: usize,
+) -> Result<String, String> {
     if let Some(cached) = cache::read_cached(url).await? {
         return Ok(cached);
     }
 
-    const MAX_ATTEMPTS: u32 = 3;
-    for attempt in 1..=MAX_ATTEMPTS {
+    let mut errors = ReportCollection::new_sendsync();
+
+    loop {
         throttle.wait(domain).await;
+
         match get_with_timeout(client, url, Duration::from_secs(10)).await {
             Ok(body) => {
                 cache::write_cached(url, &body).await?;
                 return Ok(body);
             }
-            Err(FetchError::ServiceUnavailable) if attempt < MAX_ATTEMPTS => {
-                crate::logging::warn(&format!(
-                    "attempt {attempt}/{MAX_ATTEMPTS} got 503 from {url}, retrying"
-                ))
-                .await?;
+
+            Err(rep) => {
+                let rep = rep.into_cloneable();
+                errors.push(rep.clone());
+
+                if rep.current_context().status() == Some(StatusCode::SERVICE_UNAVAILABLE) {
+                    crate::logging::warn(&format!(
+                        "attempt {}/{max_attempts} got 503 from {url}, retrying",
+                        errors.len() + 1
+                    ))
+                    .await;
+                } else {
+                    return Err(errors.context(format!("Failed to fetch from {url}")));
+                }
+
+                if errors.len() >= max_attempts {
+                    return Err(errors.context(format!("Maximum retries exceeded {max_attempts}")));
+                }
             }
-            Err(FetchError::ServiceUnavailable) => {
-                rootcause::bail!("{url} returned 503 Service Unavailable after {MAX_ATTEMPTS} attempts");
-            }
-            Err(FetchError::Other(report)) => return Err(report),
         }
     }
-
-    unreachable!("loop above always returns on its final attempt")
 }
 
-async fn get(client: &reqwest::Client, url: &str) -> Result<String> {
-    let response = client
-        .get(url)
-        .send()
-        .await
-        .context_with(|| format!("sending request to {url}"))?
-        .error_for_status()
-        .context_with(|| format!("received error status from {url}"))?;
-    response
-        .text()
-        .await
-        .context_with(|| format!("reading response body from {url}"))
-        .map_err(rootcause::Report::into_dynamic)
-}
-
-enum FetchError {
-    ServiceUnavailable,
-    Other(rootcause::Report),
+async fn get(client: &reqwest::Client, url: &str) -> Result<String, Error> {
+    get_with_timeout(client, url, Duration::from_hours(1)).await
 }
 
 async fn get_with_timeout(
     client: &reqwest::Client,
     url: &str,
     timeout: Duration,
-) -> std::result::Result<String, FetchError> {
-    let response = client
+) -> Result<String, Error> {
+    client
         .get(url)
         .timeout(timeout)
         .send()
         .await
-        .context_with(|| format!("sending request to {url}"))
-        .map_err(|report| FetchError::Other(report.into_dynamic()))?;
-
-    if response.status() == reqwest::StatusCode::SERVICE_UNAVAILABLE {
-        return Err(FetchError::ServiceUnavailable);
-    }
-
-    let response = response
+        .into_report()
+        .attach("Request")
+        .attach_with(|| url.to_string())?
         .error_for_status()
-        .context_with(|| format!("received error status from {url}"))
-        .map_err(|report| FetchError::Other(report.into_dynamic()))?;
-    response
+        .into_report()
+        .attach("Response")
+        .attach_with(|| url.to_string())?
         .text()
         .await
-        .context_with(|| format!("reading response body from {url}"))
-        .map_err(|report| FetchError::Other(report.into_dynamic()))
+        .into_report()
+        .attach("Download")
+        .attach_with(|| url.to_string())
 }

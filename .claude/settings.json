@@ -51,6 +51,7 @@
   },
   "permissions": {
     "allow": [
+      "AskUserQuestion",
       "WebFetch",
       "Bash",
       "Edit(NOTES/*.md)",

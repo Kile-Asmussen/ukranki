@@ -1,6 +1,11 @@
+use std::io::Error;
+
 use rootcause::Report;
 use rootcause::Result;
 use rootcause::prelude::ResultExt;
+use tokio::io::AsyncWriteExt;
+use tokio::io::stderr;
+use tokio::io::stdout;
 
 const LOG_FILE: &str = ".ukranki/log.txt";
 
@@ -12,37 +17,32 @@ pub async fn init() -> Result<()> {
 }
 
 /// Logs an informational message to stdout and the log file.
-pub async fn info(message: &str) -> Result<()> {
-    println!("{message}");
-    append_to_log_file(message).await
+pub async fn info(message: &str) {
+    let message = format!("INFO: {message}\n");
+    stdout().write_all(message.as_bytes()).await;
+    append_to_log_file(&message).await;
 }
 
 /// Logs a warning to stdout and the log file.
-pub async fn warn(message: &str) -> Result<()> {
-    println!("WARNING: {message}");
-    append_to_log_file(&format!("WARNING: {message}")).await
+pub async fn warn(message: &str) {
+    let message = format!("WARN: {message}\n");
+    stdout().write_all(message.as_bytes()).await;
+    append_to_log_file(&message).await;
 }
 
 /// Logs a Rootcause error report to stdout and the log file.
-pub async fn error(report: &Report) -> Result<()> {
-    eprintln!("{report:?}");
-    append_to_log_file(&format!("{report:?}")).await
+pub async fn error(report: &Report) {
+    let message = format!("FAIL:\n{report}\n");
+    stderr().write_all(message.as_bytes()).await;
+    append_to_log_file(&message).await;
 }
 
-async fn append_to_log_file(line: &str) -> Result<()> {
-    use tokio::io::AsyncWriteExt;
-
-    let mut file = tokio::fs::OpenOptions::new()
+async fn append_to_log_file(line: &str) -> std::result::Result<(), Error> {
+    tokio::fs::OpenOptions::new()
         .create(true)
         .append(true)
         .open(LOG_FILE)
+        .await?
+        .write_all(line.as_bytes())
         .await
-        .context_with(|| format!("opening log file {LOG_FILE}"))?;
-    file.write_all(line.as_bytes())
-        .await
-        .context_with(|| format!("writing to log file {LOG_FILE}"))?;
-    file.write_all(b"\n")
-        .await
-        .context_with(|| format!("writing to log file {LOG_FILE}"))?;
-    Ok(())
 }

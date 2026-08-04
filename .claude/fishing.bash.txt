@@ -1,14 +1,22 @@
 # Cargo commands -- use add/remove instead of editing dependencies of Cargo.toml
 cargo (add|remove|check|test|build|run).*
 
+true
+
 # Download html from wikitionary
-wget -O './slop/[a-zA-Z0-9_\-/]+' "https://en\.wiktionary\.org/wiki/[^"]+"
+wget -O '\./slop/[a-zA-Z0-9_\-/]+' "https://en\.wiktionary\.org/wiki/[^"]+"
 
 # Download html from Kyiv dictionary
-wget -O './slop/[a-zA-Z0-9_\-/]+' "https://www\.kyivdictionary\.com/uk/[^"]+"
+wget -O '\./slop/[a-zA-Z0-9_\-/]+' "https://www\.kyivdictionary\.com/uk/[^"]+"
 
 # Clean up slop directory
-rm './slop/[a-zA-Z0-9_\-/]+'
+rm '\./slop/[a-zA-Z0-9_\-/]+'
+
+rm -f '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs'
+mv -f '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs' '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs'
+cp -f '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs' '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs'
+mkdir -p '\./src/[a-zA-Z0-9_/]+/'
+rmdir '\./src/[a-zA-Z0-9_/]+/'
 
 !.*&&.*
 !.*;.*

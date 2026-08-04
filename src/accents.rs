@@ -1,3 +1,7 @@
+use std::sync::LazyLock;
+
+use regex::Regex;
+use unicode_categories::UnicodeCategories;
 use unicode_normalization::UnicodeNormalization;
 
 /// Whether a word contains a precomposed accented character (Unicode NFC form)
@@ -8,4 +12,13 @@ use unicode_normalization::UnicodeNormalization;
 pub fn has_precomposed_accent(word: &str) -> bool {
     let nfd: String = word.nfd().collect();
     nfd.chars().count() != word.chars().count()
+}
+
+pub fn decompose_accents(word: &str) -> String {
+    word.nfd().collect()
+}
+
+// Strip the accents instead
+pub fn strip_accents(word: &str) -> String {
+    word.nfd().filter(|c| !c.is_mark()).collect()
 }

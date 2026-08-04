@@ -1,3 +1,4 @@
+#![allow(unused)]
 mod accents;
 mod anki;
 mod cache;
@@ -10,6 +11,7 @@ mod timing;
 mod wiktionary;
 
 use std::collections::HashSet;
+use std::process::exit;
 
 use clap::Parser;
 use rootcause::Result;
@@ -19,16 +21,19 @@ use cli::Args;
 use throttle::Throttle;
 
 #[tokio::main]
-async fn main() -> Result<()> {
+async fn main() {
     let args = Args::parse();
-    run(args).await
+    if let Err(report) = run(args).await {
+        logging::error(&report).await;
+        exit(1);
+    }
 }
 
 async fn run(args: Args) -> Result<()> {
     logging::init().await?;
 
     if args.audio || args.tts {
-        logging::warn("--audio/--tts are not yet implemented; ignoring").await?;
+        logging::warn("--audio/--tts are not yet implemented; ignoring");
     }
 
     if !args.list.exists() {
@@ -42,14 +47,14 @@ async fn run(args: Args) -> Result<()> {
     }
 
     let words = load_word_list(&args.list).await?;
-    logging::info(&format!("loaded {} words", words.len())).await?;
+    logging::info(&format!("loaded {} words", words.len())).await;
 
     let eta = timing::estimate_total(words.len());
     logging::info(&format!(
         "estimated time to completion: {}",
         timing::format_duration(eta)
     ))
-    .await?;
+    .await;
     let stopwatch = timing::Stopwatch::start();
 
     let _client = reqwest::Client::new();
@@ -82,7 +87,7 @@ async fn load_word_list(path: &std::path::Path) -> Result<Vec<String>> {
             continue;
         }
         if !seen.insert(word.to_string()) {
-            logging::warn(&format!("duplicate word in list, skipping: {word}")).await?;
+            logging::warn(&format!("duplicate word in list, skipping: {word}")).await;
             continue;
         }
         words.push(word.to_string());

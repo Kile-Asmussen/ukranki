@@ -38,7 +38,7 @@ pub fn model() -> Model {
     let fields = FIELD_ORDER.iter().map(|name| Field::new(name)).collect();
     let template = Template::new("UkrWord -> Definition")
         .qfmt("{{UkrWord}}")
-        .afmt("{{UkrWord}}<hr>{{IPA}}<hr>{{KyivDefinition}}");
+        .afmt("{{FrontSide}}<hr id='answer'>{{IPA}}<hr>{{KyivDefinition}}");
     Model::new(MODEL_ID, "Ukranki Basic", fields, vec![template])
 }
 
