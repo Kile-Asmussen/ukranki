@@ -1,0 +1,133 @@
+{
+  "word": "у",
+  "entries": [
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "character",
+      "pronunciations": [
+        {
+          "type": "ipa",
+          "text": "/u/",
+          "tags": []
+        }
+      ],
+      "forms": [
+        {
+          "word": "u",
+          "tags": [
+            "romanization"
+          ]
+        },
+        {
+          "word": "У",
+          "tags": [
+            "uppercase"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "The twenty-fourth letter of the Ukrainian alphabet, called у (u) and written in the Cyrillic script.",
+          "tags": [
+            "letter",
+            "lowercase"
+          ],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "preposition",
+      "pronunciations": [],
+      "forms": [
+        {
+          "word": "u",
+          "tags": [
+            "romanization"
+          ]
+        },
+        {
+          "word": "в",
+          "tags": [
+            "alternative"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "in, at [with locative] (to express static position/location; the following word starts with a consonant)",
+          "tags": [],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        },
+        {
+          "definition": "in, into, to [with accusative] (movement to reach a place and go inside it; the following word starts with a consonant)",
+          "tags": [],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "preposition",
+      "pronunciations": [],
+      "forms": [
+        {
+          "word": "u",
+          "tags": [
+            "romanization"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "at, by, near, in the possession of [with genitive]",
+          "tags": [],
+          "examples": [
+            "у ме́не є пита́ння"
+          ],
+          "quotes": [],
+          "synonyms": [
+            "ма́ти"
+          ],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  ],
+  "source": {
+    "url": "https://en.wiktionary.org/wiki/у",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}

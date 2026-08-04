@@ -1,0 +1,170 @@
+{
+  "word": "води",
+  "entries": [
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "noun",
+      "pronunciations": [
+        {
+          "type": "ipa",
+          "text": "[wɔˈdɪ]",
+          "tags": []
+        },
+        {
+          "type": "ipa",
+          "text": "[ˈwɔde]",
+          "tags": []
+        }
+      ],
+      "forms": [
+        {
+          "word": "води́",
+          "tags": [
+            "canonical",
+            "feminine",
+            "inanimate"
+          ]
+        },
+        {
+          "word": "vodý",
+          "tags": [
+            "romanization"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "genitive singular of вода́ (vodá)",
+          "tags": [
+            "form of",
+            "genitive",
+            "singular"
+          ],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "noun",
+      "pronunciations": [
+        {
+          "type": "ipa",
+          "text": "[wɔˈdɪ]",
+          "tags": []
+        },
+        {
+          "type": "ipa",
+          "text": "[ˈwɔde]",
+          "tags": []
+        }
+      ],
+      "forms": [
+        {
+          "word": "во́ди",
+          "tags": [
+            "canonical",
+            "feminine",
+            "inanimate"
+          ]
+        },
+        {
+          "word": "vódy",
+          "tags": [
+            "romanization"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "nominative/accusative/vocative plural of вода́ (vodá)",
+          "tags": [
+            "accusative",
+            "form of",
+            "nominative",
+            "plural",
+            "vocative"
+          ],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "verb",
+      "pronunciations": [
+        {
+          "type": "ipa",
+          "text": "[wɔˈdɪ]",
+          "tags": []
+        },
+        {
+          "type": "ipa",
+          "text": "[ˈwɔde]",
+          "tags": []
+        }
+      ],
+      "forms": [
+        {
+          "word": "води́",
+          "tags": [
+            "canonical"
+          ]
+        },
+        {
+          "word": "vodý",
+          "tags": [
+            "romanization"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "second-person singular imperative imperfective of води́ти (vodýty)",
+          "tags": [
+            "form of",
+            "imperative",
+            "imperfective",
+            "second person",
+            "singular"
+          ],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  ],
+  "source": {
+    "url": "https://en.wiktionary.org/wiki/води",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}

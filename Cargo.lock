@@ -2188,6 +2188,8 @@ dependencies = [
  "reqwest",
  "rootcause",
  "scraper",
+ "serde",
+ "serde_json",
  "tokio",
  "unicode-normalization",
  "unicode_categories",

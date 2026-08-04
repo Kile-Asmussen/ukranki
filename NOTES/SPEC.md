@@ -24,8 +24,6 @@ AUDIO SCAFFOLDING: `--audio`/`--tts` flags, and the `WikiAudio`/`GenAudio` field
 > - "Wikitionary does not support accents" is read as: the live wiki page URL/lookup itself doesn't handle combining-accent characters, which is why the ACCENTS rule below requires skipping accented input words rather than trying to strip accents before lookup.
 > - `--audio`/`--tts` are wired into the CLI parser and Anki note schema now (so the schema doesn't change shape later), but at runtime they either no-op or exit with a clear "not yet implemented" error/log line. No network/audio code is written for them yet.
 
-(Correct: strip accents from words before looking up Wikitionary pages, but use accented spelling in the note. Including the CLI flags as stubs and schema fields without filling them is also correct.)
-
 # CLI
 
 The invocation of the tool should have a structure according to the following sketch:
@@ -57,8 +55,6 @@ Future feature options:
 > - Using `clap` (already in Cargo.toml) with derive-style parsing.
 > - "OUTPUT file already exists" is treated as a hard error (no silent overwrite) — matches CLAUDE.md's "trust internal code, validate at boundaries" guidance for user-facing I/O.
 
-(Correct.)
-
 # Caching
 
 Cache result of all GET requests in a hidden directory in the current directory: .ukranki/ in the form of the raw HTML files. These should be named according to the URL, with some appropriate substitutions of special characters, removed protocol specifier, etc.
@@ -76,8 +72,6 @@ Cache result of all GET requests in a hidden directory in the current directory:
 > - **Root-word redirect case**: querying an inflected form (e.g. `столам`, dative plural) returns a normal `results-panel` with results for the *canonical* root word (`стіл`, nominative singular) — but there is **no explicit "did you mean" banner or redirect notice anywhere in the page**. The search input (`<input name="q" value="столам">`) still echoes the literal query, unchanged.
 > - Detection method: compare the queried word string against the text inside `<span style="font-size: 18px; font-weight: bold">...</span>` in the `results-panel` heading (this is the actual canonical word being defined). If they differ, this is the root-word case from step 3 — log a warning and switch to processing the returned canonical form for all subsequent steps (Wiktionary lookup, Anki note's `UkrWord` field, dedup key, etc.).
 > - This also confirms the dedup/canonical-form design decision above: the `results-panel` heading text is the authoritative canonical form to key the `HashSet` dedup on, not the raw input word.
-
-(Correct. Simple stripping is sufficient since URLs will almost certainly never collide. Implementation is basically a wrapper around a GET request. Compose the URLs internally to the library call, though, so there's a separate method for each request url -- two different ones for Kyiv Dictionary, one for Wikitionary.)
 
 # Logic
 
@@ -111,29 +105,26 @@ TIMING: At startup, once the word list size is known, log an estimated time to c
 Finally log the number of words successfully processed.
 
 > **Interpretation notes:**
+> **MAJOR PIVOT (user, 2026-08-04): Kyiv Dictionary is being shelved as a data source.** Reason: unreliable response times and suspected wartime power-outage-driven downtime (Kyiv Dictionary's server is suspected to be hosted in Kyiv, which experiences intermittent power outages due to the war). All Kyiv Dictionary scraping work already completed (`src/kyiv/`: lookup panel parsing, definition cleanup, conjugation-table cleanup/translation, glossary) is retained as working, tested code, but no longer part of the active data-fetching pipeline pending a decision on whether it's revived later.
+>
+> **New primary source: freedictionaryapi.com** — a JSON REST API wrapping Wiktionary data (same underlying source content, `source.url` in every response points back to the relevant `en.wiktionary.org` page). No API key, free, 1000 req/hour/IP rate limit (429 on excess, no documented rate-limit response headers found). Endpoint: `GET https://freedictionaryapi.com/api/v1/entries/{language}/{word}` (`language=uk` for Ukrainian), optional `?pretty=true`.
+>
+> Investigated response shapes (2026-08-04):
+> - **Found, single sense per entry, multiple entries possible** (e.g. стіл → two entries, both `partOfSpeech: "noun"`, one sense "table (item of furniture)", the other historical "princely throne" sense) — each entry has its own `pronunciations`, `forms`, `senses` arrays.
+> - **`forms` array** replaces Kyiv/raw-Wiktionary's HTML inflection tables entirely: flat list of `{word, tags}` objects, tags being grammatical labels (`"genitive"`, `"plural"`, `"nominative"`, `"singular"`, etc. for nouns; `"imperfective"`/`"perfective"`, tense/person/mood tags for verbs). No HTML to parse, no transcription-stripping needed, no empty-placeholder-cell handling needed.
+> - **`senses[].tags`** carries gender/animacy for nouns (`"inanimate"`, `"masculine"`) and presumably transitivity for verbs (读 читати's definition sense showed `"(transitive) to read"` — worth confirming whether "transitive" is a tag or embedded in the definition prose during implementation).
+> - **Not-found**: `entries: []`, still HTTP 200 — clean, unambiguous, no HTML message-string matching needed.
+> - **Inflected-form query (citation-form problem, tested with `столам` = dative plural of стіл)**: returns its own entry, `partOfSpeech: "noun"`, with a sense `{"definition": "dative plural of стіл (stil)", "tags": ["dative", "form of", "plural"]}`. The `"form of"` tag reliably flags "this is not itself a lemma"; the base word must be parsed out of the `definition` string (no dedicated `lemma`/`baseWord`/`formOf` field exists) -- pattern observed: `"<grammatical description> of <base word> (<transliteration>)"`, so a regex like `of (\S+) \(` should extract it, but needs validation against more samples before relying on it.
+> - Not yet checked: verb `forms` full tag vocabulary (aspect pairs, e.g. whether чита́ти's entry cross-references прочита́ти as its perfective counterpart via a form tag or only in prose), IPA field shape when multiple pronunciations exist (confirmed multiple `pronunciations[]` entries with `tags` like `["dialectal"]` -- same "log for follow-up" case as SPEC's original multi-audio note, but for pronunciation variants), whether `language=uk` actually filters cross-language homograph collisions or if `entries` can mix languages despite the path param, audio file references (a WebFetch summary claimed audio URLs are absent from the schema -- needs direct confirmation, not just a paraphrase, before ruling out `--audio` support via this API), and accent-input handling (does the endpoint require pre-decomposed NFD input like raw Wiktionary lookup, or does it normalize server-side).
+>
+> **Card schema will be extended** to accommodate this new source -- user is planning the exact field/tag changes; not yet specified. The Kyiv-specific fields (`KyivDefinition`, `KyivInflect`, `kyiv` tag) will need reconsidering once that plan lands, since Kyiv is no longer an active source but existing scraping code isn't being deleted.
+
 > - "Not process the same word twice" covers both: (a) dedup within a single word-list file before starting, and (b) the on-disk HTML cache preventing re-fetching across runs.
-
-(Correct, when taken together with the point below.)
-
 > - Per-domain throttling: implemented as a rate limiter (e.g. semaphore + last-request timestamp per domain, or a small token-bucket) keyed by domain string, shared across all concurrent tasks hitting that domain. 5s minimum spacing between *requests*, not per word — so Kyiv Dictionary's two pages (lookup + conjugation) for the same word are still 5s apart.
-
-(Correct.)
-
 > - Word list dedup and root-word substitution (step 3) both need to guard against re-processing: if word A redirects to root word B, and B is also independently in the list (or is the root of word C too), it should only be fully scraped once.
-
-(Correct. With the point above: duplicate Anki cards should also not be created, so after the Kyiv Dictionary call returns a canonical root word, this is the one that should be collected in a dedup data structure like a HashSet.)
-
 > - Retry policy (10s timeout, 2 retries on 503) applies specifically to Kyiv Dictionary per spec; Wikitionary requests are not specified to retry — treated as fail-fast-and-log on error, single attempt, since Wiktionary is generally stable and this isn't called out.
-
-(Correct. Wikitionary's servers are more reliable.)
-
 > - Timing estimate at startup: rough model = `word_count * (per-domain throttle interval + assumed roundtrip)`, accounting for the two domains running concurrently (so estimate is bounded by whichever domain/path is slower, not summed). Treated as a best-effort estimate, not a hard commitment — logged as informational only.
-
-(Correct.)
-
 > - Accent skip check happens before any network request, purely on the input word string (Unicode NFC vs NFD detection — precomposed accented Cyrillic codepoints vs base letter + combining diacritic).
-
-(Note: only needed for Wikitionary, I believe due to limitations on the MediaWiki software, or due to a desire to merge with words in other languages spelled the same except for the accents. Kyiv Dictionary, being an actual Ukrainian institution, has full accent support.)
 
 # Anki notes
 
@@ -175,16 +166,9 @@ Fields that will be supported when audio support is implemented:
 
 > **Interpretation notes:**
 > - "UkrWord should not be taken directly from the word list" means: use the canonical/root form and correct accenting as returned by Kyiv Dictionary/Wikitionary scraping, not the raw list entry — this is consistent with step 3's root-word substitution.
-
-(Correct. Use the Kyiv Dictionary as canonical source.)
-
 > - Part-of-speech tags are derived from Kyiv Dictionary (primary source of structured data); if only Wikitionary data is available, derived from Wikitionary's part-of-speech headings.
-
-(Correct.)
-
 > - `WikiAudio`/`GenAudio` fields exist in the note schema from the start (per AUDIO SCAFFOLDING above) but stay empty until those features are implemented.
 
-(Correct.)
 
 # Anki card format
 
@@ -223,13 +207,7 @@ The Kyiv Dictionary glossary requires investigation of live pages first, to dete
 
 > **Interpretation notes:**
 > - Both glossaries are implemented as static lookup tables (e.g. a Rust `match`/`HashMap` literal or a small data file), not scraped/generated at runtime.
-
-(Correct.)
-
 > - Kyiv Dictionary glossary content (which Ukrainian abbreviations exist, whether the site ever supplies expansions itself) is an open investigation task — sample pages need fetching via `wget` into `./slop/` before the glossary can be written. Tracked as a discrete TODO step.
-
-(Correct.)
-
 > - English expansions for both glossaries are this project's responsibility to research/write; Danish translations of the *same* glossary entries will be supplied by the user afterward — so glossary data structures should key by a stable English-slug identifier that Danish strings attach to later, rather than embedding language choice into the lookup logic.
 
 (Clarification, four glossaries are needed: one for Ukrainian abbreviations. One for English abbreviations. One for Ukrainian to English, and one for English to Danish. Usage of the abbreviation expansions may depend on which field of the Kyiv Dictionary and Wikitionary pages need expanding, certain HTML elements have the expansions already embedded.)
@@ -254,16 +232,8 @@ Futhermore, the declension tables may include empty rows, which should be delete
 
 > **Interpretation notes:**
 > - "Include definitional sections in their entirety" is read as: keep the prose/list HTML structure of those sections, only strip disallowed formatting (styling attributes, etc.), not literally verbatim raw HTML.
-
-(Correct.)
-
 > - Parsing via `scraper` (already in Cargo.toml), targeting the Ukrainian `<h2>`-delimited section of the page and iterating its subsections by heading.
-
-(Correct. As needed, download example pages with `wget` to identify common patterns. The downside of Wikitionary is its prose text; it is highly regular, but not quite machine digestible.)
-
 > - "Transcriptions" in inflection tables = phonetic/romanized renderings of Ukrainian words shown alongside Cyrillic in table cells — these get deleted, keeping only the Cyrillic.
-
-(Correct. They are marked with certain span-tag classes, almost always.)
 
 > **Investigation findings (2026-08-03, via стіл/добрий Wiktionary samples):**
 > - `<h2 id="Ukrainian">` marks section start; definitional sections are `<h3>` (Etymology, Pronunciation, Noun, Adjective, ...); inflection tables sit under a nested `<h4 id="Declension">`/`<h4 id="Conjugation">`.
@@ -311,6 +281,12 @@ The inflection tables may contain empty sections or empty rows, which should be 
 > - Adverbs → "the adjectival form" is mentioned by the user as the reference point, but some adverbs have no corresponding adjective (need a fallback for that case — presumably the adverb's own form stands as its own citation form when no adjective exists).
 > - Likely more parts of speech to define rules for as they're encountered (numerals, pronouns, prepositions, etc. — not yet investigated for this question).
 >
+> **Further investigation (user, 2026-08-04):** looking up водо́ю directly on the live site returns a notice identifying it as an adjectival/adverbial form derived from a noun (i.e. the site itself sometimes labels a form's relationship back to its base word). This is a plausible lead for resolving the citation-form question programmatically -- worth checking whether the inflection/conjugation table (or another part of the lookup response) reliably exposes this "derived from X" relationship for such forms, rather than needing to hand-encode per-part-of-speech citation-form rules. **Moot for now**: Kyiv Dictionary scraping is shelved (see below), so this is parked as a note for if/when Kyiv Dictionary integration is revisited, not an active blocker.
+>
+> **STATUS UPDATE (user, 2026-08-04): Kyiv Dictionary scraping is shelved, not just this specific question.** See new "Kyiv Dictionary reliability" note under Logic below -- the site's slowness/outages (suspected Kyiv-based hosting affected by wartime power outages) make it unsuitable as a primary source. This entire citation-form investigation is paused, not resolved.
+>
+> **UPDATE 2026-08-04, freedictionaryapi.com investigation**: the citation-form problem looks substantially easier against the new API — see NOTES/TODO.md Step 9 for full findings (a `"canonical"` tag exists in `forms` for some parts of speech, verb aspect pairs are named structurally, and a new accent-stripping/homograph-collision edge case was found). Full detail kept in TODO.md rather than duplicated here to avoid drift between the two files.
+>
 > **Status: not yet resolved to an implementable rule.** Needs further design work before Step 3 can implement canonical-word selection: (a) confirm the imperfective/infinitive rule against a verb sample with visible aspect pairs, (b) decide the exact fallback order when a word's usual citation form doesn't exist (plural-only nouns, adverb-less adjectives or adjective-less adverbs, defective verbs, etc.), (c) decide how this interacts with the "first panel = exact match" behavior noted above — i.e. is the citation-form rule only needed when the *queried* word doesn't exactly match any panel, or should it always override to the linguistically canonical form even when the query happens to already be in some other form. Revisit before implementing `kyiv::lookup::parse_lookup`'s canonical-word logic.
 
 > **FUTURE FEATURE (user, 2026-08-04, not yet scheduled into a numbered step) — unified alternate-form entries:**
@@ -318,7 +294,6 @@ The inflection tables may contain empty sections or empty rows, which should be 
 > Proposed design: extend the word-list file format so a single line can name multiple alternate forms, e.g. `у / в` (slash-separated, order as written). The tool would look up each form independently (same as today), then compose **one** Anki note from all of them: `UkrWord` becomes the `/`-separated list of canonized forms in the order they appeared in the line, and `KyivDefinition`/`KyivInflect`/`WikiDefinition`/`WikiInflect` are concatenations of each form's respective content — reusing the same stitching mechanism already needed for multiple `results-panel` blocks / repeated Wiktionary homonym sections (see the design decision above), just triggered by an explicit user grouping in the word list rather than by the site's page structure.
 > Not yet assigned to a TODO step or fully speced (e.g.: does dedup treat each individual form as already-processed so it can't also appear + get scraped again as a separate list entry? what happens if one form in the group is not-found while another is? does throttling/caching treat each form as an independent request, i.e. no special-casing needed there). Revisit once Step 3/4's core single-word scraping and the citation-form question above are settled — this is a word-list-format (Step 2) and orchestration (Step 7) concern layered on top of already-planned concatenation logic, not urgent for the current implementation pass.
 
-(Correct.)
 
 > **Investigation findings (2026-08-03, via стіл/читати declension+conjugation samples):**
 > - Declension tables (nouns/adjectives): single `<table class="table table-striped table-bordered">`, rows are grammatical cases (`Називний, Родовий, Давальний, Знахідний, Орудний, Місцевий, Кличний` = Nominative, Genitive, Dative, Accusative, Instrumental, Locative, Vocative), columns are `Однина`/`Множина` (Singular/Plural). Row headers are plain Ukrainian text, no abbreviations — this is the seed of the Kyiv Dictionary Ukrainian grammar-term glossary.
@@ -333,5 +308,3 @@ The inflection tables may contain empty sections or empty rows, which should be 
 If needed, the `wget` bash command is available to download HTML pages into the ./slop/ directory for inspection.
 
 > **Interpretation notes:** `./slop/` is scratch/inspection-only, not shipped or read by the program at runtime — purely a development aid for building the scrapers and glossaries.
-
-(Correct. It is under gitignore. If any other scratch files are needed, this is also the directory for it.)

@@ -4,13 +4,21 @@ cargo (add|remove|check|test|build|run).*
 true
 
 # Download html from wikitionary
-wget -O '\./slop/[a-zA-Z0-9_\-/]+' "https://en\.wiktionary\.org/wiki/[^"]+"
+wget -O '\./slop/[a-zA-Z0-9_\-/\.]+' "https://en\.wiktionary\.org/wiki/[^"]+"
 
 # Download html from Kyiv dictionary
-wget -O '\./slop/[a-zA-Z0-9_\-/]+' "https://www\.kyivdictionary\.com/uk/[^"]+"
+wget -O '\./slop/[a-zA-Z0-9_\-/\.]+' "https://www\.kyivdictionary\.com/uk/[^"]+"
+
+# Download json from the freedictionary API
+wget -O '\./json/[a-zA-Z0-9_\-/\.]+' "https://freedictionaryapi.com/api/v1/entries/[^"]+"
+rm '\./json/[a-zA-Z0-9_\-/\.]+'
+mkdir -p '\./json/[a-zA-Z0-9_/]+/'
+rmdir '\./json/[a-zA-Z0-9_/]+/'
 
 # Clean up slop directory
-rm '\./slop/[a-zA-Z0-9_\-/]+'
+rm '\./slop/[a-zA-Z0-9_\-/\.]+'
+mkdir -p '\./slop/[a-zA-Z0-9_/]+/'
+rmdir '\./slop/[a-zA-Z0-9_/]+/'
 
 rm -f '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs'
 mv -f '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs' '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs'

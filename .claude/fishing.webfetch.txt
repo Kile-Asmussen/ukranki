@@ -4,3 +4,4 @@ https://www.kyivdictionary.com*
 https://translate.google.com*
 https://docs.ankiweb.net*
 https://en.wikipedia.org*
+https://freedictionaryapi.com*

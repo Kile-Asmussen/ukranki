@@ -1,0 +1,437 @@
+{
+  "word": "починатися",
+  "entries": [
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "verb",
+      "pronunciations": [
+        {
+          "type": "ipa",
+          "text": "[pɔt͡ʃeˈnatesʲɐ]",
+          "tags": []
+        }
+      ],
+      "forms": [
+        {
+          "word": "почина́тися",
+          "tags": [
+            "canonical",
+            "imperfective"
+          ]
+        },
+        {
+          "word": "počynátysja",
+          "tags": [
+            "romanization"
+          ]
+        },
+        {
+          "word": "поча́тися",
+          "tags": [
+            "perfective"
+          ]
+        },
+        {
+          "word": "imperfective",
+          "tags": [
+            "table-tags"
+          ]
+        },
+        {
+          "word": "uk-conj",
+          "tags": [
+            "inflection-template"
+          ]
+        },
+        {
+          "word": "1a",
+          "tags": [
+            "class"
+          ]
+        },
+        {
+          "word": "почина́тися",
+          "tags": [
+            "imperfective",
+            "infinitive"
+          ]
+        },
+        {
+          "word": "почина́тись",
+          "tags": [
+            "imperfective",
+            "infinitive"
+          ]
+        },
+        {
+          "word": "почина́ться",
+          "tags": [
+            "imperfective",
+            "infinitive"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "active",
+            "imperfective",
+            "present"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "active",
+            "imperfective",
+            "past"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "imperfective",
+            "passive",
+            "present"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "imperfective",
+            "passive",
+            "past"
+          ]
+        },
+        {
+          "word": "почина́ючись",
+          "tags": [
+            "adverbial",
+            "imperfective",
+            "present"
+          ]
+        },
+        {
+          "word": "почина́вшись",
+          "tags": [
+            "adverbial",
+            "imperfective",
+            "past"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "first-person",
+            "imperfective",
+            "present",
+            "singular"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "first-person",
+            "future",
+            "imperfective",
+            "singular"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "imperfective",
+            "present",
+            "second-person",
+            "singular"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "future",
+            "imperfective",
+            "second-person",
+            "singular"
+          ]
+        },
+        {
+          "word": "почина́ється",
+          "tags": [
+            "imperfective",
+            "present",
+            "singular",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́де почина́тися",
+          "tags": [
+            "future",
+            "imperfective",
+            "singular",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́де почина́тись",
+          "tags": [
+            "future",
+            "imperfective",
+            "singular",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́де почина́ться",
+          "tags": [
+            "future",
+            "imperfective",
+            "singular",
+            "third-person"
+          ]
+        },
+        {
+          "word": "почина́тиметься",
+          "tags": [
+            "future",
+            "imperfective",
+            "singular",
+            "third-person"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "first-person",
+            "imperfective",
+            "plural",
+            "present"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "first-person",
+            "future",
+            "imperfective",
+            "plural"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "imperfective",
+            "plural",
+            "present",
+            "second-person"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "second-person"
+          ]
+        },
+        {
+          "word": "почина́ються",
+          "tags": [
+            "imperfective",
+            "plural",
+            "present",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́дуть почина́тися",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́дуть почина́тись",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́дуть почина́ться",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "third-person"
+          ]
+        },
+        {
+          "word": "почина́тимуться",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "third-person"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "first-person",
+            "imperative",
+            "singular"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "first-person",
+            "imperative",
+            "plural"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "imperative",
+            "second-person",
+            "singular"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "imperative",
+            "plural",
+            "second-person"
+          ]
+        },
+        {
+          "word": "почина́вся",
+          "tags": [
+            "masculine",
+            "past",
+            "singular"
+          ]
+        },
+        {
+          "word": "почина́всь",
+          "tags": [
+            "masculine",
+            "past",
+            "singular"
+          ]
+        },
+        {
+          "word": "почина́лися",
+          "tags": [
+            "masculine",
+            "past",
+            "plural"
+          ]
+        },
+        {
+          "word": "почина́лись",
+          "tags": [
+            "masculine",
+            "past",
+            "plural"
+          ]
+        },
+        {
+          "word": "почина́лася",
+          "tags": [
+            "feminine",
+            "past",
+            "singular"
+          ]
+        },
+        {
+          "word": "почина́лась",
+          "tags": [
+            "feminine",
+            "past",
+            "singular"
+          ]
+        },
+        {
+          "word": "почина́лися",
+          "tags": [
+            "feminine",
+            "past",
+            "plural"
+          ]
+        },
+        {
+          "word": "почина́лись",
+          "tags": [
+            "feminine",
+            "past",
+            "plural"
+          ]
+        },
+        {
+          "word": "почина́лося",
+          "tags": [
+            "neuter",
+            "past",
+            "singular"
+          ]
+        },
+        {
+          "word": "почина́лось",
+          "tags": [
+            "neuter",
+            "past",
+            "singular"
+          ]
+        },
+        {
+          "word": "почина́лися",
+          "tags": [
+            "neuter",
+            "past",
+            "plural"
+          ]
+        },
+        {
+          "word": "почина́лись",
+          "tags": [
+            "neuter",
+            "past",
+            "plural"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "to begin, to start, to commence",
+          "tags": [],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  ],
+  "source": {
+    "url": "https://en.wiktionary.org/wiki/починатися",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}

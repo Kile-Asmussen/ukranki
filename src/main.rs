@@ -3,6 +3,7 @@ mod accents;
 mod anki;
 mod cache;
 mod cli;
+mod freedict;
 mod http;
 mod kyiv;
 mod logging;
