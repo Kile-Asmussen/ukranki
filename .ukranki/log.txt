@@ -1,2 +1,18 @@
 loaded 68 words
 estimated time to completion: 12m 28s
+INFO: loaded 3 words
+INFO: estimated time to completion: 0m 33s
+INFO: loaded 3 words
+INFO: estimated time to completion: 0m 33s
+INFO: processed 2 words in 0m 05s
+INFO: loaded 3 words
+INFO: estimated time to completion: 0m 33s
+INFO: processed 2 words in 0m 00s
+INFO: loaded 3 words
+INFO: estimated time to completion: 0m 33s
+WARN: читати is not a root word, using чита́ти
+WARN: skipping word with precomposed accent characters: добрий
+INFO: processed 2 words in 0m 00s
+INFO: loaded 3 words
+INFO: estimated time to completion: 0m 33s
+INFO: processed 3 words in 0m 00s

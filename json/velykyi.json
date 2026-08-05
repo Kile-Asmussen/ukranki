@@ -1,0 +1,399 @@
+{
+  "word": "великий",
+  "entries": [
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "adjective",
+      "pronunciations": [
+        {
+          "type": "ipa",
+          "text": "[ʋeˈɫɪkei̯]",
+          "tags": []
+        }
+      ],
+      "forms": [
+        {
+          "word": "вели́кий",
+          "tags": [
+            "canonical"
+          ]
+        },
+        {
+          "word": "velýkyj",
+          "tags": [
+            "romanization"
+          ]
+        },
+        {
+          "word": "бі́льший",
+          "tags": [
+            "comparative"
+          ]
+        },
+        {
+          "word": "найбі́льший",
+          "tags": [
+            "superlative"
+          ]
+        },
+        {
+          "word": "величина́",
+          "tags": [
+            "abstract-noun"
+          ]
+        },
+        {
+          "word": "no-table-tags",
+          "tags": [
+            "table-tags"
+          ]
+        },
+        {
+          "word": "uk-adecl",
+          "tags": [
+            "inflection-template"
+          ]
+        },
+        {
+          "word": "вели́кий",
+          "tags": [
+            "masculine",
+            "nominative",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́ке",
+          "tags": [
+            "neuter",
+            "nominative",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кеє",
+          "tags": [
+            "dated",
+            "dialectal",
+            "neuter",
+            "nominative",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́ка",
+          "tags": [
+            "feminine",
+            "nominative",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кая",
+          "tags": [
+            "dated",
+            "dialectal",
+            "feminine",
+            "nominative",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кі",
+          "tags": [
+            "nominative",
+            "plural"
+          ]
+        },
+        {
+          "word": "вели́кії",
+          "tags": [
+            "dated",
+            "dialectal",
+            "nominative",
+            "plural"
+          ]
+        },
+        {
+          "word": "вели́кого",
+          "tags": [
+            "genitive",
+            "masculine",
+            "neuter",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кої",
+          "tags": [
+            "feminine",
+            "genitive",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́ких",
+          "tags": [
+            "genitive",
+            "plural"
+          ]
+        },
+        {
+          "word": "вели́кому",
+          "tags": [
+            "dative",
+            "masculine",
+            "neuter",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кій",
+          "tags": [
+            "dative",
+            "feminine",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́ким",
+          "tags": [
+            "dative",
+            "plural"
+          ]
+        },
+        {
+          "word": "вели́кого",
+          "tags": [
+            "accusative",
+            "animate",
+            "masculine",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́ке",
+          "tags": [
+            "accusative",
+            "neuter",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кеє",
+          "tags": [
+            "accusative",
+            "dated",
+            "dialectal",
+            "neuter",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́ку",
+          "tags": [
+            "accusative",
+            "feminine",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кую",
+          "tags": [
+            "accusative",
+            "dated",
+            "dialectal",
+            "feminine",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́ких",
+          "tags": [
+            "accusative",
+            "animate",
+            "plural"
+          ]
+        },
+        {
+          "word": "вели́кий",
+          "tags": [
+            "accusative",
+            "inanimate",
+            "masculine",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кі",
+          "tags": [
+            "accusative",
+            "inanimate",
+            "plural"
+          ]
+        },
+        {
+          "word": "вели́кії",
+          "tags": [
+            "accusative",
+            "dated",
+            "dialectal",
+            "inanimate",
+            "plural"
+          ]
+        },
+        {
+          "word": "вели́ким",
+          "tags": [
+            "instrumental",
+            "masculine",
+            "neuter",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кою",
+          "tags": [
+            "feminine",
+            "instrumental",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кими",
+          "tags": [
+            "instrumental",
+            "plural"
+          ]
+        },
+        {
+          "word": "вели́кому",
+          "tags": [
+            "locative",
+            "masculine",
+            "neuter",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кім",
+          "tags": [
+            "locative",
+            "masculine",
+            "neuter",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́кій",
+          "tags": [
+            "feminine",
+            "locative",
+            "singular"
+          ]
+        },
+        {
+          "word": "вели́ких",
+          "tags": [
+            "locative",
+            "plural"
+          ]
+        },
+        {
+          "word": "вели́кий",
+          "tags": [
+            "masculine",
+            "singular",
+            "vocative"
+          ]
+        },
+        {
+          "word": "вели́ке",
+          "tags": [
+            "neuter",
+            "singular",
+            "vocative"
+          ]
+        },
+        {
+          "word": "вели́кеє",
+          "tags": [
+            "dated",
+            "dialectal",
+            "neuter",
+            "singular",
+            "vocative"
+          ]
+        },
+        {
+          "word": "вели́ка",
+          "tags": [
+            "feminine",
+            "singular",
+            "vocative"
+          ]
+        },
+        {
+          "word": "вели́кая",
+          "tags": [
+            "dated",
+            "dialectal",
+            "feminine",
+            "singular",
+            "vocative"
+          ]
+        },
+        {
+          "word": "вели́кі",
+          "tags": [
+            "plural",
+            "vocative"
+          ]
+        },
+        {
+          "word": "вели́кії",
+          "tags": [
+            "dated",
+            "dialectal",
+            "plural",
+            "vocative"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "big, large",
+          "tags": [],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [
+            "мали́й"
+          ],
+          "subsenses": []
+        },
+        {
+          "definition": "great, outstanding",
+          "tags": [],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  ],
+  "source": {
+    "url": "https://en.wiktionary.org/wiki/великий",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}

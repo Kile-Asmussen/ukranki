@@ -1,0 +1,214 @@
+{
+  "word": "пиво",
+  "entries": [
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "noun",
+      "pronunciations": [
+        {
+          "type": "ipa",
+          "text": "[ˈpɪwɔ]",
+          "tags": []
+        }
+      ],
+      "forms": [
+        {
+          "word": "пи́во",
+          "tags": [
+            "canonical",
+            "inanimate",
+            "neuter"
+          ]
+        },
+        {
+          "word": "pývo",
+          "tags": [
+            "romanization"
+          ]
+        },
+        {
+          "word": "пи́ва",
+          "tags": [
+            "genitive"
+          ]
+        },
+        {
+          "word": "пи́ва",
+          "tags": [
+            "nominative",
+            "plural"
+          ]
+        },
+        {
+          "word": "пив",
+          "tags": [
+            "genitive",
+            "plural"
+          ]
+        },
+        {
+          "word": "пивни́й",
+          "tags": [
+            "adjective",
+            "relational"
+          ]
+        },
+        {
+          "word": "пивце́",
+          "tags": [
+            "diminutive"
+          ]
+        },
+        {
+          "word": "пивкó",
+          "tags": [
+            "diminutive"
+          ]
+        },
+        {
+          "word": "no-table-tags",
+          "tags": [
+            "table-tags"
+          ]
+        },
+        {
+          "word": "uk-ndecl",
+          "tags": [
+            "inflection-template"
+          ]
+        },
+        {
+          "word": "пи́во",
+          "tags": [
+            "nominative",
+            "singular"
+          ]
+        },
+        {
+          "word": "пи́ва",
+          "tags": [
+            "nominative",
+            "plural"
+          ]
+        },
+        {
+          "word": "пи́ва",
+          "tags": [
+            "genitive",
+            "singular"
+          ]
+        },
+        {
+          "word": "пив",
+          "tags": [
+            "genitive",
+            "plural"
+          ]
+        },
+        {
+          "word": "пи́ву",
+          "tags": [
+            "dative",
+            "singular"
+          ]
+        },
+        {
+          "word": "пи́вам",
+          "tags": [
+            "dative",
+            "plural"
+          ]
+        },
+        {
+          "word": "пи́во",
+          "tags": [
+            "accusative",
+            "singular"
+          ]
+        },
+        {
+          "word": "пи́ва",
+          "tags": [
+            "accusative",
+            "plural"
+          ]
+        },
+        {
+          "word": "пи́вом",
+          "tags": [
+            "instrumental",
+            "singular"
+          ]
+        },
+        {
+          "word": "пи́вами",
+          "tags": [
+            "instrumental",
+            "plural"
+          ]
+        },
+        {
+          "word": "пи́ві",
+          "tags": [
+            "locative",
+            "singular"
+          ]
+        },
+        {
+          "word": "пи́ву",
+          "tags": [
+            "locative",
+            "singular"
+          ]
+        },
+        {
+          "word": "пи́вах",
+          "tags": [
+            "locative",
+            "plural"
+          ]
+        },
+        {
+          "word": "пи́во",
+          "tags": [
+            "singular",
+            "vocative"
+          ]
+        },
+        {
+          "word": "пи́ва",
+          "tags": [
+            "plural",
+            "vocative"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "(uncountable) beer",
+          "tags": [
+            "uncountable",
+            "usually"
+          ],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  ],
+  "source": {
+    "url": "https://en.wiktionary.org/wiki/пиво",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}

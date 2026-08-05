@@ -4,6 +4,7 @@ mod anki;
 mod cache;
 mod cli;
 mod freedict;
+mod glossary;
 mod http;
 mod kyiv;
 mod logging;
@@ -19,6 +20,7 @@ use rootcause::Result;
 use rootcause::prelude::ResultExt;
 
 use cli::Args;
+use freedict::LookupResult;
 use throttle::Throttle;
 
 #[tokio::main]
@@ -34,7 +36,7 @@ async fn run(args: Args) -> Result<()> {
     logging::init().await?;
 
     if args.audio || args.tts {
-        logging::warn("--audio/--tts are not yet implemented; ignoring");
+        logging::warn("--audio/--tts are not yet implemented; ignoring").await;
     }
 
     if !args.list.exists() {
@@ -58,21 +60,66 @@ async fn run(args: Args) -> Result<()> {
     .await;
     let stopwatch = timing::Stopwatch::start();
 
-    let _client = reqwest::Client::new();
-    let _throttle = Throttle::new();
-    let _model = anki::model();
-    let mut _processed: HashSet<String> = HashSet::new();
+    let client = reqwest::Client::new();
+    let throttle = Throttle::new();
+    let model = anki::model();
+    let mut processed: HashSet<String> = HashSet::new();
+    let mut notes = Vec::new();
 
-    // Per-word pipeline (Step 7 of NOTES/TODO.md) not yet implemented: accent
-    // check, dedup check, Kyiv lookup, root-word handling, concurrent
-    // Kyiv+Wiktionary scrape, HTML cleanup, Anki note construction. Once
-    // implemented, finish with:
-    //   logging::info(&format!(
-    //       "processed {processed_count} words in {}",
-    //       timing::format_duration(stopwatch.elapsed())
-    //   )).await?;
-    let _ = &stopwatch;
-    todo!("implement the per-word orchestration pipeline")
+    for word in &words {
+        if accents::has_precomposed_accent(word) {
+            logging::warn(&format!("skipping word with precomposed accent characters: {word}")).await;
+            continue;
+        }
+
+        let query = accents::strip_accents(word);
+
+        let lookup_result = match freedict::lookup(&client, &throttle, &query).await {
+            Ok(result) => result,
+            Err(report) => {
+                logging::error(&report).await;
+                continue;
+            }
+        };
+
+        let (canonical_word, entries) = match lookup_result {
+            LookupResult::NotFound => {
+                logging::warn(&format!("word not found: {word}")).await;
+                continue;
+            }
+            LookupResult::Found { canonical_word, entries } => (canonical_word, entries),
+        };
+
+        if !processed.insert(canonical_word.clone()) {
+            logging::info(&format!("already processed {canonical_word}, skipping duplicate {word}")).await;
+            continue;
+        }
+
+        if accents::strip_accents(&canonical_word) != query {
+            logging::warn(&format!("{word} is not a root word, using {canonical_word}")).await;
+        }
+
+        let note_data = freedict::note::build_note_data(canonical_word, &entries);
+        match anki::build_note(&model, &note_data) {
+            Ok(note) => notes.push(note),
+            Err(report) => {
+                logging::error(&report).await;
+                continue;
+            }
+        }
+    }
+
+    let deck = anki::build_deck(notes);
+    anki::write_deck(&deck, &args.output)?;
+
+    logging::info(&format!(
+        "processed {} words in {}",
+        processed.len(),
+        timing::format_duration(stopwatch.elapsed())
+    ))
+    .await;
+
+    Ok(())
 }
 
 async fn load_word_list(path: &std::path::Path) -> Result<Vec<String>> {

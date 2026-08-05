@@ -54,17 +54,26 @@ below since it affects how well the subdeck-building use case works.
 1. **Multiple pronunciations**: some entries have several (e.g. стіл's
    standard `[sʲtʲiɫ]` plus a `[stiɫ]` tagged `"dialectal"`). Show only the
    primary one, or list both with their register tags?
+
+VERDICT: Only primary.
+
 2. **`Features` field filter list**: which tags count as "key features"
    worth surfacing vs. noise? E.g. `"table-tags"`/`"inflection-template"`
    clearly don't belong (already excluded via `real_forms`/
    `template_metadata` split), but where's the line for things like
    register tags (`"dialectal"`) that showed up in `pronunciations` too?
+
+VERDICT: as per investigation, include everything in `senses[].tags` but prefix them with categories, as per the answer to 5, below.
+
 3. **`WordClass` field content**: the raw `uk-conj`/`1a`-style codes aren't
    human-readable on their own (Wiktionary's own inflection-template
    naming convention) — do these need a translation glossary (similar to
    the old Kyiv grammar-term glossary, now dormant in `src/kyiv/glossary.rs`
    but the *pattern* still applies), or is showing the raw code acceptable
    for an MVP flashcard?
+
+VERDICT: Definitely needs translations.
+
 4. **Multi-entry stitching order**: when an entry list mixes genuinely
    different parts of speech for one canonical word (e.g. у: character +
    preposition + preposition), should `Translations`/`Inflection` group by
@@ -72,7 +81,49 @@ below since it affects how well the subdeck-building use case works.
    raw response order? (The "character" letter-entry itself should
    presumably be filtered out entirely per SPEC's original "discard Letter
    sections" rule — worth confirming that rule still applies here.)
+
+VERDICT: Group by part of speech. Filter out anything that isn't a part of speech, e.g. "letter".
+
 5. **Anki tag format**: flat tags (`imperfective`) vs. hierarchical
    (`aspect::imperfective`) — Anki supports `::`-nested tags for browser
    sidebar grouping, which might suit the "extensive tagging for subdecks"
    goal better than flat tags. Preference?
+
+VERDICT: Hierarchical is best.
+
+## Category taxonomy for `senses[].tags` prefixing — FINAL (2026-08-05)
+
+Grammatically-intrinsic feature tags are prefixed with the entry's own
+`part_of_speech`, not an abstract grammar-category name. Register/social
+tags keep a dedicated `register::` prefix. Unrecognized tags fall back to
+`other::<tag>` (kitchen sink, nothing from `senses[].tags` is ever dropped
+silently). `"usually"`-style qualifiers nest as a third segment on the tag
+they modify, exploiting Anki's unlimited `::` nesting depth.
+
+| Observed tag | Hierarchical tag |
+|---|---|
+| `masculine` (on a noun entry) | `noun::masculine` |
+| `feminine`/`neuter` | `noun::feminine` / `noun::neuter` (by the same pattern) |
+| `animate`/`inanimate` | `noun::animate` / `noun::inanimate` |
+| `transitive`/`intransitive` | `verb::transitive` / `verb::intransitive` |
+| `imperfective`/`perfective` | `verb::imperfective` / `verb::perfective` |
+| `uncountable`/`countable` | `noun::uncountable` / `noun::countable` |
+| `rare` | `register::rare` |
+| `dialectal` | `register::dialectal` |
+| `usually` + adjacent tag | third segment on the modified tag, e.g. `noun::uncountable::usually`, `register::formal::usually` |
+| anything unrecognized | `other::<tag>` |
+
+Implementation: prefix is derived from the entry's own `part_of_speech`
+field for anything not register/other -- **no separate category-lookup
+table needed for those**, just `format!("{part_of_speech}::{tag}")`. Only
+`register`/`other` classification (which raw tag strings count as
+"register" vs. everything else) needs a small static set, not a full
+glossary.
+
+**Decision (user, 2026-08-05): no defensive coding against hypothetical
+data-quality problems (e.g. a transitivity tag appearing on a non-verb
+entry) until an MVP exists and a concrete counter-example is found in real
+data.** The project's working assumption so far -- trust the API's
+structure, verified repeatedly against real fixtures rather than guessed
+-- has held up every time it's been checked; keep doing that rather than
+speculatively handling cases that haven't been observed.

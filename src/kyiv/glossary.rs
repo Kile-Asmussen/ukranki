@@ -1,3 +1,5 @@
+use crate::glossary::Glossary;
+
 /// Static glossary of Kyiv Dictionary grammar terms (declension case names,
 /// verb mood/tense names, aspect, gender) as plain Ukrainian words -- these
 /// are not abbreviated on the site, so this is a translation table rather
@@ -5,7 +7,7 @@
 ///
 /// Seeded from investigation samples (стіл, читати, добрий, вода); to be
 /// expanded as more of the site's vocabulary is encountered.
-const TERMS_EN: &[(&str, &str)] = &[
+static TERMS_EN: Glossary = Glossary::new(&[
     // Cases
     ("Називний", "Nominative"),
     ("Родовий", "Genitive"),
@@ -32,7 +34,7 @@ const TERMS_EN: &[(&str, &str)] = &[
     ("АКТИВНИЙ ДІЄПРИКМЕТНИК", "Active participle"),
     ("ПАСИВНИЙ ДІЄПРИКМЕТНИК", "Passive participle"),
     ("БЕЗОСОБОВА ФОРМА", "Impersonal form"),
-];
+]);
 
 /// Placeholder Kyiv Dictionary uses in tables for a grammatical form that
 /// doesn't exist for a given word.
@@ -40,8 +42,5 @@ pub const EMPTY_CELL_PLACEHOLDER: &str = "--------";
 
 /// Translates a Kyiv Dictionary grammar term to English, if known.
 pub fn translate_term(term: &str) -> Option<&'static str> {
-    TERMS_EN
-        .iter()
-        .find(|(uk, _)| *uk == term)
-        .map(|(_, en)| *en)
+    TERMS_EN.translate(term)
 }

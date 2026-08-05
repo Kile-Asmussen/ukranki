@@ -20,9 +20,9 @@ rm '\./slop/[a-zA-Z0-9_\-/\.]+'
 mkdir -p '\./slop/[a-zA-Z0-9_/]+/'
 rmdir '\./slop/[a-zA-Z0-9_/]+/'
 
-rm -f '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs'
-mv -f '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs' '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs'
-cp -f '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs' '\./src/[a-zA-Z0-9_/]+/[a-zA-Z0-9_]+\.rs'
+rm -f '\./src/[a-zA-Z0-9_/]+\.rs'
+mv -f '\./src/[a-zA-Z0-9_/]+\.rs' '\./src/[a-zA-Z0-9_/]+\.rs'
+cp -f '\./src/[a-zA-Z0-9_/]+\.rs' '\./src/[a-zA-Z0-9_/]+\.rs'
 mkdir -p '\./src/[a-zA-Z0-9_/]+/'
 rmdir '\./src/[a-zA-Z0-9_/]+/'
 

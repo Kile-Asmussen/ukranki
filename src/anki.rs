@@ -10,12 +10,13 @@ const DECK_ID: i64 = 1_659_812_735;
 
 pub const FIELD_UKR_WORD: &str = "UkrWord";
 pub const FIELD_IPA: &str = "IPA";
-pub const FIELD_DANISH: &str = "Danish";
+pub const FIELD_ALT_FORMS: &str = "AltForms";
+pub const FIELD_FEATURES: &str = "Features";
+pub const FIELD_TRANSLATIONS: &str = "Translations";
+pub const FIELD_INFLECTION: &str = "Inflection";
+pub const FIELD_WORD_CLASS: &str = "WordClass";
 pub const FIELD_NOTES: &str = "Notes";
-pub const FIELD_WIKI_DEFINITION: &str = "WikiDefinition";
-pub const FIELD_WIKI_INFLECT: &str = "WikiInflect";
-pub const FIELD_KYIV_DEFINITION: &str = "KyivDefinition";
-pub const FIELD_KYIV_INFLECT: &str = "KyivInflect";
+pub const FIELD_DANISH: &str = "Danish";
 // Present in the schema now so it doesn't change shape later; stays empty
 // until audio support is implemented.
 pub const FIELD_WIKI_AUDIO: &str = "WikiAudio";
@@ -24,31 +25,33 @@ pub const FIELD_GEN_AUDIO: &str = "GenAudio";
 const FIELD_ORDER: &[&str] = &[
     FIELD_UKR_WORD,
     FIELD_IPA,
-    FIELD_DANISH,
+    FIELD_ALT_FORMS,
+    FIELD_FEATURES,
+    FIELD_TRANSLATIONS,
+    FIELD_INFLECTION,
+    FIELD_WORD_CLASS,
     FIELD_NOTES,
-    FIELD_WIKI_DEFINITION,
-    FIELD_WIKI_INFLECT,
-    FIELD_KYIV_DEFINITION,
-    FIELD_KYIV_INFLECT,
+    FIELD_DANISH,
     FIELD_WIKI_AUDIO,
     FIELD_GEN_AUDIO,
 ];
 
 pub fn model() -> Model {
     let fields = FIELD_ORDER.iter().map(|name| Field::new(name)).collect();
-    let template = Template::new("UkrWord -> Definition")
+    let template = Template::new("UkrWord -> Translations")
         .qfmt("{{UkrWord}}")
-        .afmt("{{FrontSide}}<hr id='answer'>{{IPA}}<hr>{{KyivDefinition}}");
+        .afmt("{{FrontSide}}<hr id='answer'>{{IPA}}<hr>{{Translations}}");
     Model::new(MODEL_ID, "Ukranki Basic", fields, vec![template])
 }
 
 pub struct NoteData {
     pub ukr_word: String,
     pub ipa: String,
-    pub wiki_definition: String,
-    pub wiki_inflect: String,
-    pub kyiv_definition: String,
-    pub kyiv_inflect: String,
+    pub alt_forms: String,
+    pub features: String,
+    pub translations: String,
+    pub inflection: String,
+    pub word_class: String,
     pub tags: Vec<String>,
 }
 
@@ -56,23 +59,19 @@ pub fn build_note(model: &Model, data: &NoteData) -> Result<Note> {
     let mut fields_by_name = std::collections::HashMap::new();
     fields_by_name.insert(FIELD_UKR_WORD, data.ukr_word.as_str());
     fields_by_name.insert(FIELD_IPA, data.ipa.as_str());
-    fields_by_name.insert(FIELD_DANISH, "");
+    fields_by_name.insert(FIELD_ALT_FORMS, data.alt_forms.as_str());
+    fields_by_name.insert(FIELD_FEATURES, data.features.as_str());
+    fields_by_name.insert(FIELD_TRANSLATIONS, data.translations.as_str());
+    fields_by_name.insert(FIELD_INFLECTION, data.inflection.as_str());
+    fields_by_name.insert(FIELD_WORD_CLASS, data.word_class.as_str());
     fields_by_name.insert(FIELD_NOTES, "");
-    fields_by_name.insert(FIELD_WIKI_DEFINITION, data.wiki_definition.as_str());
-    fields_by_name.insert(FIELD_WIKI_INFLECT, data.wiki_inflect.as_str());
-    fields_by_name.insert(FIELD_KYIV_DEFINITION, data.kyiv_definition.as_str());
-    fields_by_name.insert(FIELD_KYIV_INFLECT, data.kyiv_inflect.as_str());
+    fields_by_name.insert(FIELD_DANISH, "");
     fields_by_name.insert(FIELD_WIKI_AUDIO, "");
     fields_by_name.insert(FIELD_GEN_AUDIO, "");
 
-    let ordered_fields: Vec<&str> = FIELD_ORDER
-        .iter()
-        .map(|name| fields_by_name[name])
-        .collect();
+    let ordered_fields: Vec<&str> = FIELD_ORDER.iter().map(|name| fields_by_name[name]).collect();
 
-    let note = Note::new(model.clone(), ordered_fields)
-        .context("building Anki note")?
-        .tags(data.tags.clone());
+    let note = Note::new(model.clone(), ordered_fields).context("building Anki note")?.tags(data.tags.clone());
     Ok(note)
 }
 

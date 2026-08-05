@@ -1,0 +1,244 @@
+{
+  "word": "хата",
+  "entries": [
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "noun",
+      "pronunciations": [
+        {
+          "type": "ipa",
+          "text": "[ˈxatɐ]",
+          "tags": []
+        }
+      ],
+      "forms": [
+        {
+          "word": "ха́та",
+          "tags": [
+            "canonical",
+            "feminine",
+            "inanimate"
+          ]
+        },
+        {
+          "word": "xáta",
+          "tags": [
+            "romanization"
+          ]
+        },
+        {
+          "word": "ха́ти",
+          "tags": [
+            "genitive"
+          ]
+        },
+        {
+          "word": "ха́ти",
+          "tags": [
+            "nominative",
+            "plural"
+          ]
+        },
+        {
+          "word": "хати́",
+          "tags": [
+            "nominative",
+            "plural"
+          ]
+        },
+        {
+          "word": "хат",
+          "tags": [
+            "genitive",
+            "plural"
+          ]
+        },
+        {
+          "word": "ха́тній",
+          "tags": [
+            "adjective",
+            "relational"
+          ]
+        },
+        {
+          "word": "ха́тка",
+          "tags": [
+            "diminutive"
+          ]
+        },
+        {
+          "word": "хати́нка",
+          "tags": [
+            "diminutive"
+          ]
+        },
+        {
+          "word": "ха́тонька",
+          "tags": [
+            "diminutive"
+          ]
+        },
+        {
+          "word": "ха́точка",
+          "tags": [
+            "diminutive"
+          ]
+        },
+        {
+          "word": "no-table-tags",
+          "tags": [
+            "table-tags"
+          ]
+        },
+        {
+          "word": "uk-ndecl",
+          "tags": [
+            "inflection-template"
+          ]
+        },
+        {
+          "word": "ха́та",
+          "tags": [
+            "nominative",
+            "singular"
+          ]
+        },
+        {
+          "word": "хати́",
+          "tags": [
+            "nominative",
+            "plural"
+          ]
+        },
+        {
+          "word": "ха́ти",
+          "tags": [
+            "genitive",
+            "singular"
+          ]
+        },
+        {
+          "word": "хат",
+          "tags": [
+            "genitive",
+            "plural"
+          ]
+        },
+        {
+          "word": "ха́ті",
+          "tags": [
+            "dative",
+            "singular"
+          ]
+        },
+        {
+          "word": "хата́м",
+          "tags": [
+            "dative",
+            "plural"
+          ]
+        },
+        {
+          "word": "ха́ту",
+          "tags": [
+            "accusative",
+            "singular"
+          ]
+        },
+        {
+          "word": "хати́",
+          "tags": [
+            "accusative",
+            "plural"
+          ]
+        },
+        {
+          "word": "ха́тою",
+          "tags": [
+            "instrumental",
+            "singular"
+          ]
+        },
+        {
+          "word": "хата́ми",
+          "tags": [
+            "instrumental",
+            "plural"
+          ]
+        },
+        {
+          "word": "ха́ті",
+          "tags": [
+            "locative",
+            "singular"
+          ]
+        },
+        {
+          "word": "хата́х",
+          "tags": [
+            "locative",
+            "plural"
+          ]
+        },
+        {
+          "word": "ха́то",
+          "tags": [
+            "singular",
+            "vocative"
+          ]
+        },
+        {
+          "word": "хати́",
+          "tags": [
+            "plural",
+            "vocative"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "house, home",
+          "tags": [],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        },
+        {
+          "definition": "(architecture, folklore) hut, cottage (small, traditional house)",
+          "tags": [],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        },
+        {
+          "definition": "(in phrases) room",
+          "tags": [],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [
+        "дім",
+        "буди́нок"
+      ],
+      "antonyms": []
+    }
+  ],
+  "source": {
+    "url": "https://en.wiktionary.org/wiki/хата",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}

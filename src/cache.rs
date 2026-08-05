@@ -9,7 +9,7 @@ use rootcause::prelude::ResultExt;
 const CACHE_DIR: &str = ".ukranki";
 
 static DISCARD: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\A[a-z]+://|[^\p{IsAlphaNum}\p{IsCyrillic}\.-]").unwrap());
+    LazyLock::new(|| Regex::new(r"\A[a-z]+://|[^\p{Alphabetic}\p{Nd}\p{IsCyrillic}\.-]").unwrap());
 
 /// Turns a URL into a filesystem-safe cache filename: strips the protocol
 /// prefix and replaces remaining unsafe characters with `_`.

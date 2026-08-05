@@ -1,0 +1,502 @@
+{
+  "word": "кохати",
+  "entries": [
+    {
+      "language": {
+        "code": "uk",
+        "name": "Ukrainian"
+      },
+      "partOfSpeech": "verb",
+      "pronunciations": [
+        {
+          "type": "ipa",
+          "text": "[kɔˈxate]",
+          "tags": []
+        }
+      ],
+      "forms": [
+        {
+          "word": "коха́ти",
+          "tags": [
+            "canonical",
+            "imperfective"
+          ]
+        },
+        {
+          "word": "koxáty",
+          "tags": [
+            "romanization"
+          ]
+        },
+        {
+          "word": "покоха́ти",
+          "tags": [
+            "perfective"
+          ]
+        },
+        {
+          "word": "imperfective transitive",
+          "tags": [
+            "table-tags"
+          ]
+        },
+        {
+          "word": "uk-conj",
+          "tags": [
+            "inflection-template"
+          ]
+        },
+        {
+          "word": "1a",
+          "tags": [
+            "class"
+          ]
+        },
+        {
+          "word": "коха́ти",
+          "tags": [
+            "imperfective",
+            "infinitive"
+          ]
+        },
+        {
+          "word": "коха́ть",
+          "tags": [
+            "imperfective",
+            "infinitive"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "active",
+            "imperfective",
+            "present"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "active",
+            "imperfective",
+            "past"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "imperfective",
+            "passive",
+            "present"
+          ]
+        },
+        {
+          "word": "ко́ханий",
+          "tags": [
+            "imperfective",
+            "passive",
+            "past"
+          ]
+        },
+        {
+          "word": "impersonal: ко́хано",
+          "tags": [
+            "imperfective",
+            "passive",
+            "past"
+          ]
+        },
+        {
+          "word": "коха́ючи",
+          "tags": [
+            "adverbial",
+            "imperfective",
+            "present"
+          ]
+        },
+        {
+          "word": "коха́вши",
+          "tags": [
+            "adverbial",
+            "imperfective",
+            "past"
+          ]
+        },
+        {
+          "word": "коха́ю",
+          "tags": [
+            "first-person",
+            "imperfective",
+            "present",
+            "singular"
+          ]
+        },
+        {
+          "word": "бу́ду коха́ти",
+          "tags": [
+            "first-person",
+            "future",
+            "imperfective",
+            "singular"
+          ]
+        },
+        {
+          "word": "бу́ду коха́ть",
+          "tags": [
+            "first-person",
+            "future",
+            "imperfective",
+            "singular"
+          ]
+        },
+        {
+          "word": "коха́тиму",
+          "tags": [
+            "first-person",
+            "future",
+            "imperfective",
+            "singular"
+          ]
+        },
+        {
+          "word": "коха́єш",
+          "tags": [
+            "imperfective",
+            "present",
+            "second-person",
+            "singular"
+          ]
+        },
+        {
+          "word": "бу́деш коха́ти",
+          "tags": [
+            "future",
+            "imperfective",
+            "second-person",
+            "singular"
+          ]
+        },
+        {
+          "word": "бу́деш коха́ть",
+          "tags": [
+            "future",
+            "imperfective",
+            "second-person",
+            "singular"
+          ]
+        },
+        {
+          "word": "коха́тимеш",
+          "tags": [
+            "future",
+            "imperfective",
+            "second-person",
+            "singular"
+          ]
+        },
+        {
+          "word": "коха́є",
+          "tags": [
+            "imperfective",
+            "present",
+            "singular",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́де коха́ти",
+          "tags": [
+            "future",
+            "imperfective",
+            "singular",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́де коха́ть",
+          "tags": [
+            "future",
+            "imperfective",
+            "singular",
+            "third-person"
+          ]
+        },
+        {
+          "word": "коха́тиме",
+          "tags": [
+            "future",
+            "imperfective",
+            "singular",
+            "third-person"
+          ]
+        },
+        {
+          "word": "коха́єм",
+          "tags": [
+            "first-person",
+            "imperfective",
+            "plural",
+            "present"
+          ]
+        },
+        {
+          "word": "коха́ємо",
+          "tags": [
+            "first-person",
+            "imperfective",
+            "plural",
+            "present"
+          ]
+        },
+        {
+          "word": "бу́демо коха́ти",
+          "tags": [
+            "first-person",
+            "future",
+            "imperfective",
+            "plural"
+          ]
+        },
+        {
+          "word": "бу́демо коха́ть",
+          "tags": [
+            "first-person",
+            "future",
+            "imperfective",
+            "plural"
+          ]
+        },
+        {
+          "word": "коха́тимемо",
+          "tags": [
+            "first-person",
+            "future",
+            "imperfective",
+            "plural"
+          ]
+        },
+        {
+          "word": "коха́тимем",
+          "tags": [
+            "first-person",
+            "future",
+            "imperfective",
+            "plural"
+          ]
+        },
+        {
+          "word": "коха́єте",
+          "tags": [
+            "imperfective",
+            "plural",
+            "present",
+            "second-person"
+          ]
+        },
+        {
+          "word": "бу́дете коха́ти",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "second-person"
+          ]
+        },
+        {
+          "word": "бу́дете коха́ть",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "second-person"
+          ]
+        },
+        {
+          "word": "коха́тимете",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "second-person"
+          ]
+        },
+        {
+          "word": "коха́ють",
+          "tags": [
+            "imperfective",
+            "plural",
+            "present",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́дуть коха́ти",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "third-person"
+          ]
+        },
+        {
+          "word": "бу́дуть коха́ть",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "third-person"
+          ]
+        },
+        {
+          "word": "коха́тимуть",
+          "tags": [
+            "future",
+            "imperfective",
+            "plural",
+            "third-person"
+          ]
+        },
+        {
+          "word": "-",
+          "tags": [
+            "first-person",
+            "imperative",
+            "singular"
+          ]
+        },
+        {
+          "word": "коха́ймо",
+          "tags": [
+            "first-person",
+            "imperative",
+            "plural"
+          ]
+        },
+        {
+          "word": "коха́й",
+          "tags": [
+            "imperative",
+            "second-person",
+            "singular"
+          ]
+        },
+        {
+          "word": "коха́йте",
+          "tags": [
+            "imperative",
+            "plural",
+            "second-person"
+          ]
+        },
+        {
+          "word": "коха́в",
+          "tags": [
+            "masculine",
+            "past",
+            "singular"
+          ]
+        },
+        {
+          "word": "коха́ли",
+          "tags": [
+            "masculine",
+            "past",
+            "plural"
+          ]
+        },
+        {
+          "word": "коха́ла",
+          "tags": [
+            "feminine",
+            "past",
+            "singular"
+          ]
+        },
+        {
+          "word": "коха́ли",
+          "tags": [
+            "feminine",
+            "past",
+            "plural"
+          ]
+        },
+        {
+          "word": "коха́ло",
+          "tags": [
+            "neuter",
+            "past",
+            "singular"
+          ]
+        },
+        {
+          "word": "коха́ли",
+          "tags": [
+            "neuter",
+            "past",
+            "plural"
+          ]
+        },
+        {
+          "word": "kochati",
+          "tags": [
+            "alternative"
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "definition": "(transitive) To love, to have a strong romantic or sexual affection for someone.",
+          "tags": [
+            "transitive"
+          ],
+          "examples": [
+            "Я тебе́ коха́ю."
+          ],
+          "quotes": [
+            {
+              "text": "Кохати тебе, така моя карма.",
+              "reference": "2018, KAZKA, Карма [Karma]:"
+            }
+          ],
+          "synonyms": [
+            "люби́ти (ljubýty)"
+          ],
+          "antonyms": [],
+          "subsenses": []
+        },
+        {
+          "definition": "(transitive, rarely) To be strongly inclined towards something.",
+          "tags": [
+            "rare",
+            "transitive"
+          ],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        },
+        {
+          "definition": "(transitive) to care, to cherish, to nurture (about kids, pets, plants etc.)",
+          "tags": [
+            "transitive"
+          ],
+          "examples": [],
+          "quotes": [],
+          "synonyms": [],
+          "antonyms": [],
+          "subsenses": []
+        }
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  ],
+  "source": {
+    "url": "https://en.wiktionary.org/wiki/кохати",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}
